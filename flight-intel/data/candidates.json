@@ -507,5 +507,44 @@
   "shots": [],
   "ts": "2026-12-01T20:05Z",
   "risk": "Self-transfer in Paris and Barcelona means entering Schengen: Schengen visa required; no protection if a leg is missed."
+ },
+ {
+  "id": "AT-CMN-0912-2512",
+  "cat": "B",
+  "visa": "GREEN",
+  "price_usd": 1582.97,
+  "provider": "Gotogate (us.gotogate.com, via KAYAK)",
+  "payment": "Card, USD; payment page not reached",
+  "dest": "GRU",
+  "out_date": "2026-12-09",
+  "ret_date": "2026-12-25",
+  "airline": "Royal Air Maroc",
+  "stops": "1 / 1",
+  "hubs": "CMN",
+  "out": [
+   "AT 571 TUN 11:50 → CMN 14:00 (9 Dec)",
+   "1h 35m connection at Casablanca",
+   "AT 215 CMN 15:35 → GRU 22:25 (9 Dec)"
+  ],
+  "ret": [
+   "AT 214 GRU 00:25 (25 Dec) → CMN 12:20",
+   "55m connection at Casablanca",
+   "AT 572 CMN 13:15 → TUN 17:20 (25 Dec)"
+  ],
+  "dur_out": "14h 35m",
+  "dur_ret": "12h 55m",
+  "days_in_brazil": 15,
+  "baggage": "Eco Essential: 1 carry-on + 2 checked bags",
+  "fees": "Gotogate shows US$1,582.97 per person for the selected trip. Other sellers: Booking.com $1,590, Justfly $1,608, Mytrip $1,631, Kiwi.com $1,650. Gotogate add-ons (cancellation protection etc.) not checked.",
+  "stage": "Seller results page on gotogate.com with this exact trip pre-selected (selectionKey AT571/AT215/AT214/AT572). Gotogate checkout not reached; link is session-bound.",
+  "url": "https://us.gotogate.com/rf/result?selectionKey=AT571-09Dec26-K_AT215-09Dec26-K_AT214-25Dec26-L_AT572-25Dec26-L%2C7ih7wr%2C%3A%3Ag_0.0.0.0%3Ah_0.0.1.1%3Aa_JQ.PZ.P.M3%3Ab_9J%3Ac_9Z%3Ad_18e0c0%3Ae_-b946%3Af_4%3Ai_1.0.0%3Aj_E0%3Az_gqu4ov",
+  "url_note": "Gotogate selection link; only works when opened from KAYAK's Book button. Reproduce via the KAYAK search link.",
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-09/2026-12-25?sort=price_a&fs=airlines=AT",
+  "shots": [
+   "screenshots/kayak_cAT925_detail_20261201T214637.png",
+   "screenshots/kayak_cAT925_landing_20261201T214748.png"
+  ],
+  "ts": "2026-12-01T21:47:48.770Z",
+  "risk": "Visa-free end to end: Tunisia → Morocco (visa-free) → Brazil (visa-free 90 days). No Schengen. Short connections; same ticket both ways."
  }
 ]
