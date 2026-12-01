@@ -546,5 +546,43 @@
   ],
   "ts": "2026-12-01T21:47:48.770Z",
   "risk": "Visa-free end to end: Tunisia → Morocco (visa-free) → Brazil (visa-free 90 days). No Schengen. Short connections; same ticket both ways."
+ },
+ {
+  "id": "AT-CMN-0912-2512-flex",
+  "cat": "A",
+  "visa": "GREEN",
+  "price_usd": 1898.4,
+  "provider": "Orbitz (via KAYAK 'Book on KAYAK' checkout) — Eco Flex",
+  "payment": "Card, USD (payment processed by Orbitz); payment page not reached",
+  "dest": "GRU",
+  "out_date": "2026-12-09",
+  "ret_date": "2026-12-25",
+  "airline": "Royal Air Maroc",
+  "stops": "1 / 1",
+  "hubs": "CMN",
+  "out": [
+   "AT 571 TUN 11:50 → CMN 14:00 (9 Dec)",
+   "1h 35m connection at Casablanca",
+   "AT 215 CMN 15:35 → GRU 22:25 (9 Dec)"
+  ],
+  "ret": [
+   "AT 214 GRU 00:25 (25 Dec) → CMN 12:20",
+   "55m connection at Casablanca",
+   "AT 572 CMN 13:15 → TUN 17:20 (25 Dec)"
+  ],
+  "dur_out": "14h 35m",
+  "dur_ret": "12h 55m",
+  "days_in_brazil": 15,
+  "baggage": "Eco Flex: 1 carry-on + 2 checked bags, free seat selection",
+  "fees": "Ticket $1,271.00 + taxes & fees $627.40 = $1,898.40. Eco Flex: free ticket changes (fare difference may apply), refundable. Same price at Expedia, Priceline, Travelocity.",
+  "stage": "Seller checkout, traveler-details step (before entering personal data).",
+  "url": "https://www.kayak.com/flightreservation?providerId=91&searchId=3hACO9RsXg&resultId=3de1b07cb06294e9038f48c6de43be1c&clickId=RE4EutVSwILsSPZj_xIhsg&subOptId=F-851354352946512075E02b42733e0a&searchTime=1796162316059&providerCode=AT&youth=0&seatInfants=0&adults=1&children=0&lapInfants=0&cabin=Economy&totalPrice=1898.40&curr=USD&_kw_pbranded=true",
+  "url_note": "Session-bound KAYAK reservation link.",
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-09/2026-12-25?sort=price_a&fs=airlines=AT",
+  "shots": [
+   "screenshots/kayakcheckout_AT925flex_20261201T220108.png"
+  ],
+  "ts": "2026-12-01T22:01:08.308Z",
+  "risk": "Visa-free. Flexible: change dates without a change fee (pay any fare difference); changes handled through Orbitz."
  }
 ]

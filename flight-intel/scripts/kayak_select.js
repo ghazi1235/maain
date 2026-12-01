@@ -45,11 +45,24 @@ const stamp = () => new Date().toISOString().slice(0, 19).split(':').join('').sp
     // "N deals from $X" dialog: read sellers, then open the cheapest
     await p.waitForTimeout(6000);
     const dlg = p.locator('[role=dialog]').last();
+    if (process.env.FARE_DETAILS) {
+      const fd = dlg.getByText('Show fare details').first();
+      await fd.click().catch(e => console.log('fd err', e.message.slice(0, 80)));
+      await p.waitForTimeout(4000);
+      // scroll fare carousel to reveal all fares
+      for (let i = 0; i < 3; i++) { await dlg.locator('button[aria-label*="Next"], button[aria-label*="next"]').first().click().catch(() => {}); await p.waitForTimeout(800); }
+    }
+    if (process.env.FARE_NAME) {
+      const fn2 = dlg.getByText(process.env.FARE_NAME, { exact: true }).first();
+      await fn2.scrollIntoViewIfNeeded().catch(() => {});
+      await fn2.click({ force: true }).catch(e => console.log('fare click err', e.message.slice(0, 80)));
+      await p.waitForTimeout(8000);
+    }
     dealsText = await dlg.innerText().catch(() => '');
     console.log('DEALS', dealsText.replace(/\n/g, ' | ').slice(0, 2500));
     const dshot = `screenshots/kayak_${tag}_deals_${stamp()}.png`;
     await p.screenshot({ path: dshot });
-    const vd = process.env.DEAL_TEXT ? dlg.getByText(process.env.DEAL_TEXT, { exact: true }).first() : dlg.locator('a:has-text("Book"), button:has-text("Book"), [role=link]:has-text("Book")').nth(process.env.DEAL_IDX ? +process.env.DEAL_IDX : 1);
+    const vd = process.env.DEAL_TEXT ? dlg.locator(`text="${process.env.DEAL_TEXT}" >> visible=true`).first() : dlg.locator('a:has-text("Book"), button:has-text("Book"), [role=link]:has-text("Book")').nth(process.env.DEAL_IDX ? +process.env.DEAL_IDX : 1);
     const [pop2] = await Promise.all([ctx.waitForEvent('page', { timeout: 20000 }).catch(() => null), vd.click().catch(e => console.log('deal click err', e.message))]);
     lp = pop2 || p;
   }
