@@ -1,0 +1,511 @@
+[
+ {
+  "id": "ITA-0712-2412-orbitz",
+  "cat": "A",
+  "visa": "ORANGE",
+  "price_usd": 877.5,
+  "provider": "Orbitz (via KAYAK 'Book on KAYAK' checkout)",
+  "payment": "Card, USD (payment processed by Orbitz); payment page not reached",
+  "dest": "GRU",
+  "out_date": "2026-12-07",
+  "ret_date": "2026-12-24",
+  "airline": "ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FCO",
+  "out": [
+   "AZ 867 TUN 19:10 → FCO 20:35 (7 Dec)",
+   "14h 00m airside layover at Rome FCO (overnight)",
+   "AZ 678 FCO 10:35 → GRU 18:40 (8 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "27h 30m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 16,
+  "baggage": "Economy Light: 1 carry-on; checked bag for a fee (Economy Cabin with 1 checked bag $974 on Kayak)",
+  "fees": "Ticket $453.00 + taxes & fees $424.50 = $877.50. No booking fee shown at traveler-details step.",
+  "stage": "Seller checkout, traveler-details step (before entering personal data). Steps 2–6 (seats, protection, extras, payment, review) not reached.",
+  "url": "https://www.kayak.com/flightreservation?providerId=91&searchId=3fDiHorLrn&resultId=6e53560426691d8b254f35fccf6dcf13&clickId=4Bkn4jknzoKmRYQABmQLGg&subOptId=F8410400923258412336E07389b55110&searchTime=1796158582987&providerCode=AZ&youth=0&seatInfants=0&adults=1&children=0&lapInfants=0&cabin=Economy&totalPrice=877.50&curr=USD&_kw_pbranded=true",
+  "url_note": "Session-bound KAYAK reservation link (expires). Reproduce: kayak.com search below → ITA card AZ867/AZ678 + AZ679/AZ866 → Orbitz 'Book on KAYAK'.",
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-07/2026-12-24?sort=price_a",
+  "shots": [
+   "screenshots/kayakcheckout_c878_20261201T205953.png",
+   "screenshots/kayak_c880ex_deals_20261201T204246.png"
+  ],
+  "ts": "2026-12-01T20:59:53.537Z",
+  "risk": "Airside transit at Rome FCO (non-Schengen area E), same ticket, 14h overnight outbound. Tunisia not found on EU common or Italian national ATV list; official list not read. Must not leave transit area."
+ },
+ {
+  "id": "ITA-0712-2412-direct",
+  "cat": "B",
+  "visa": "ORANGE",
+  "price_usd": 880,
+  "provider": "ITA Airways (airline direct)",
+  "payment": "Card on ita-airways.com (not reached)",
+  "dest": "GRU",
+  "out_date": "2026-12-07",
+  "ret_date": "2026-12-24",
+  "airline": "ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FCO",
+  "out": [
+   "AZ 867 TUN 19:10 → FCO 20:35 (7 Dec)",
+   "14h 00m airside layover at Rome FCO (overnight)",
+   "AZ 678 FCO 10:35 → GRU 18:40 (8 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "27h 30m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 16,
+  "baggage": "Economy Light: carry-on only",
+  "fees": "Price from KAYAK seller list; airline site blocked automated access (Cloudflare challenge)",
+  "stage": "Live flight selection on KAYAK (seller list). Airline booking flow not reachable from automation.",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-07/2026-12-24?sort=price_a",
+  "shots": [
+   "screenshots/kayak_c880ex_deals_20261201T204246.png"
+  ],
+  "ts": "2026-12-01T20:43:11.912Z",
+  "risk": "Same as above. Booking direct gives airline protection for misconnections and schedule changes."
+ },
+ {
+  "id": "ITA-0512-2412-edreams",
+  "cat": "A",
+  "visa": "ORANGE",
+  "price_usd": 886.97,
+  "provider": "eDreams (edreams.net)",
+  "payment": "Card, USD ('Cheapest payment method: CREDITCARD'); payment page not reached",
+  "dest": "GRU",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FCO",
+  "out": [
+   "AZ 867 TUN 19:10 → FCO 20:35 (5 Dec)",
+   "14h 00m airside layover at Rome FCO (overnight)",
+   "AZ 678 FCO 10:35 → GRU 18:40 (6 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "27h 30m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 18,
+  "baggage": "KAYAK: Economy Light, checked bag for a fee. eDreams checkout banner says 'Checked baggage included!' — conflicting, confirm before paying.",
+  "fees": "Total $886.97 'taxes and service charges included', Basic bundle. Prime price $866.08 requires paid membership ($10.99/month after 15-day trial) — excluded. Flex $998.44 optional.",
+  "stage": "Seller checkout, bundle step (before entering personal data).",
+  "url": "https://www.edreams.net/travel/flights/checkout/?landingPageType=TEST_AB&locale=en_US&mktportal=kayak&searchId=178859653992&searchMainProductTypeName=FLIGHT&testToken=20%2346513848275-6%23131545-12%2349766826416-5%2324759116707-22%2355777154665-19%2370961504225-13%2335997317319-18%2351807842742-7%2346650-8%2316915921358-2%23314948820910-15%2339756826367-16%2350010939168-10%235235686557-1%23527-17%2351512316405-9%2312701304864-3%2344511-21%2355989152476-14%2350708547273-11%2322376192997-4%2339015&testTokenDate=2026-12-01T21%3A09%3A35&fareItineraryKey=1&segmentKey0=0,AZ867,AZ678&segmentKey1=0,AZ679,AZ866#checkout_passengers/26306405358/",
+  "url_note": "eDreams checkout deep link (session-bound; segmentKey0=AZ867,AZ678 / segmentKey1=AZ679,AZ866).",
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a",
+  "shots": [
+   "screenshots/edreams_c887ed_results_20261201T204010.png",
+   "screenshots/edreams_c887ed_step2_20261201T204057.png",
+   "screenshots/edreams_c887ed_results_20261201T203241.png"
+  ],
+  "ts": "2026-12-01T20:41:15.884Z",
+  "risk": "Same Rome airside transit as above; 18 days in Brazil (best fit for preferred dates)."
+ },
+ {
+  "id": "ITA-0512-2412-direct",
+  "cat": "B",
+  "visa": "ORANGE",
+  "price_usd": 929,
+  "provider": "ITA Airways (airline direct); Expedia $927",
+  "payment": "not reached",
+  "dest": "GRU",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FCO",
+  "out": [
+   "AZ 867 TUN 19:10 → FCO 20:35 (5 Dec)",
+   "14h 00m airside layover at Rome FCO (overnight)",
+   "AZ 678 FCO 10:35 → GRU 18:40 (6 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "27h 30m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 18,
+  "baggage": "Economy Light: carry-on only",
+  "fees": "From KAYAK seller list",
+  "stage": "Live flight selection on KAYAK (seller list).",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a",
+  "shots": [
+   "screenshots/kayak_c887_deals_20261201T202404.png"
+  ],
+  "ts": "2026-12-01T20:24:30.740Z",
+  "risk": "Rome airside transit."
+ },
+ {
+  "id": "LH-FRA-0712-2412",
+  "cat": "C",
+  "visa": "ORANGE",
+  "price_usd": 881,
+  "provider": "KAYAK search card (not opened)",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-07",
+  "ret_date": "2026-12-24",
+  "airline": "Lufthansa + ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FRA, FCO",
+  "out": [
+   "Lufthansa TUN 13:05 → FRA",
+   "6h 20m layover at Frankfurt",
+   "Lufthansa FRA → GRU 06:00 (8 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "20h 55m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 16,
+  "baggage": "Economy Light",
+  "fees": "-",
+  "stage": "Advertised on KAYAK results; seller not opened",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-07/2026-12-24?sort=price_a",
+  "shots": [],
+  "ts": "2026-12-01T20:10Z",
+  "risk": "Airside at FRA and FCO; Germany ATV list not verified."
+ },
+ {
+  "id": "LH-MUC-0512-2412",
+  "cat": "C",
+  "visa": "ORANGE",
+  "price_usd": 891,
+  "provider": "KAYAK search card (not opened)",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "Lufthansa + ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "MUC, FCO",
+  "out": [
+   "Lufthansa TUN 18:25 → MUC",
+   "14h 10m overnight layover at Munich",
+   "Lufthansa MUC → GRU 19:20 (6 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "28h 55m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 18,
+  "baggage": "Economy Light",
+  "fees": "-",
+  "stage": "Advertised on KAYAK results",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a",
+  "shots": [],
+  "ts": "2026-12-01T20:10Z",
+  "risk": "Overnight airside at MUC; Germany ATV list not verified."
+ },
+ {
+  "id": "OJ-GIG-GRU",
+  "cat": "C",
+  "visa": "ORANGE",
+  "price_usd": 924,
+  "provider": "KAYAK search card (not opened)",
+  "payment": "-",
+  "dest": "GIG in / GRU out",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "Lufthansa + ITA Airways",
+  "stops": "1 / 1",
+  "hubs": "FRA, FCO",
+  "out": [
+   "Lufthansa TUN 13:05 → FRA",
+   "6h 40m layover at Frankfurt",
+   "Lufthansa FRA → GIG 06:10 (6 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "21h 05m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 18,
+  "baggage": "Economy Light + Economy Cabin",
+  "fees": "-",
+  "stage": "Advertised (open-jaw)",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GIG/2026-12-05/GRU-TUN/2026-12-24?sort=price_a",
+  "shots": [],
+  "ts": "2026-12-01T20:20Z",
+  "risk": "Cheapest open-jaw: arrive Rio, leave São Paulo. Airside FRA/FCO."
+ },
+ {
+  "id": "AF-CDG-GIG",
+  "cat": "C",
+  "visa": "ORANGE",
+  "price_usd": 1022,
+  "provider": "KAYAK search card",
+  "payment": "-",
+  "dest": "GIG",
+  "out_date": "2026-12-07",
+  "ret_date": "2026-12-24",
+  "airline": "Air France",
+  "stops": "1 / 1",
+  "hubs": "CDG",
+  "out": [
+   "Air France TUN 05:30 → CDG",
+   "5h 40m layover at Paris CDG",
+   "Air France CDG → GIG 21:25 (7 Dec)"
+  ],
+  "ret": [
+   "Air France GIG 23:40 (24 Dec) → CDG",
+   "6h 05m layover at Paris CDG",
+   "Air France CDG → TUN 23:20 (25 Dec)"
+  ],
+  "dur_out": "19h 55m",
+  "dur_ret": "19h 40m",
+  "days_in_brazil": 17,
+  "baggage": "Light fare",
+  "fees": "-",
+  "stage": "Advertised",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GIG/2026-12-07/2026-12-24?sort=price_a",
+  "shots": [],
+  "ts": "2026-12-01T20:20Z",
+  "risk": "Airside at CDG; France national ATV list not verified."
+ },
+ {
+  "id": "AT-CMN-0812-2512",
+  "cat": "B",
+  "visa": "GREEN",
+  "price_usd": 1583,
+  "provider": "Gotogate (cheapest of 5 sellers)",
+  "payment": "not reached (Gotogate host blocked)",
+  "dest": "GRU",
+  "out_date": "2026-12-08",
+  "ret_date": "2026-12-25",
+  "airline": "Royal Air Maroc",
+  "stops": "1 / 1",
+  "hubs": "CMN",
+  "out": [
+   "AT 573 TUN 18:20 → CMN 20:30 (8 Dec)",
+   "19h 05m layover at Casablanca (can enter Morocco visa-free)",
+   "AT 215 CMN 15:35 → GRU 22:25 (9 Dec)"
+  ],
+  "ret": [
+   "AT 214 GRU 00:25 (25 Dec) → CMN 12:20",
+   "55m layover at Casablanca",
+   "AT 572 CMN 13:15 → TUN 17:20 (25 Dec)"
+  ],
+  "dur_out": "32h 05m",
+  "dur_ret": "12h 55m",
+  "days_in_brazil": 15,
+  "baggage": "Eco Essential: 1 carry-on + 2 checked bags",
+  "fees": "Sellers: Gotogate $1,583, Booking.com $1,590, Justfly $1,608, Kiwi.com $1,632, Mytrip $1,633",
+  "stage": "Live flight selection on KAYAK (seller list)",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-08/2026-12-25?sort=price_a&fs=airlines=AT",
+  "shots": [
+   "screenshots/kayak_cAT825_deals_20261201T205435.png"
+  ],
+  "ts": "2026-12-01T20:55:30.477Z",
+  "risk": "No Schengen contact. Tunisians are visa-free in Morocco. Return leaves GRU 00:25 on 25 Dec, i.e. late on 24 Dec — 15 full days."
+ },
+ {
+  "id": "AT-CMN-0512-2412",
+  "cat": "C",
+  "visa": "GREEN",
+  "price_usd": 1806,
+  "provider": "KAYAK card; eDreams results showed $1,843.97 non-member",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "Royal Air Maroc",
+  "stops": "1 / 1",
+  "hubs": "CMN",
+  "out": [
+   "RAM TUN 11:50 → CMN",
+   "1h 35m layover at Casablanca",
+   "RAM CMN → GRU 22:25 (5 Dec)"
+  ],
+  "ret": [
+   "AT 214 GRU 00:25 (24 Dec) → CMN",
+   "55m layover",
+   "AT 572 CMN → TUN 17:20"
+  ],
+  "dur_out": "14h 35m",
+  "dur_ret": "12h 55m",
+  "days_in_brazil": 18,
+  "baggage": "Checked baggage included",
+  "fees": "-",
+  "stage": "Advertised on KAYAK + seen on eDreams results page",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a&fs=airlines=AT",
+  "shots": [
+   "screenshots/edreams_c887ed_results_20261201T203241.png"
+  ],
+  "ts": "2026-12-01T20:32Z",
+  "risk": "Fully green, short connections."
+ },
+ {
+  "id": "QR-DOH-0612-2212",
+  "cat": "C",
+  "visa": "GREEN",
+  "price_usd": 2783,
+  "provider": "KAYAK card (Qatar direct $2,795)",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-06",
+  "ret_date": "2026-12-22",
+  "airline": "Qatar Airways",
+  "stops": "1 / 1",
+  "hubs": "DOH",
+  "out": [
+   "QR TUN 16:00 → DOH",
+   "2h 20m layover at Doha",
+   "QR DOH → GRU 10:40 (7 Dec)"
+  ],
+  "ret": [
+   "QR GRU 11:00 (22 Dec) → DOH",
+   "2h 40m layover",
+   "QR DOH → TUN 13:35 (23 Dec)"
+  ],
+  "dur_out": "22h 40m",
+  "dur_ret": "22h 35m",
+  "days_in_brazil": 15,
+  "baggage": "Mixed cabin: Economy Classic + Business Lite",
+  "fees": "-",
+  "stage": "Advertised",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-06/2026-12-22?sort=price_a&fs=airlines=QR",
+  "shots": [],
+  "ts": "2026-12-01T20:50Z",
+  "risk": "Airside Doha; mixed cabin fare."
+ },
+ {
+  "id": "GF-ITA-0612-2212",
+  "cat": "C",
+  "visa": "ORANGE",
+  "price_usd": null,
+  "price_tnd": 2818,
+  "provider": "Google Flights (TND display, Tunisia market)",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-06",
+  "ret_date": "2026-12-22",
+  "airline": "ITA",
+  "stops": "1 / 1",
+  "hubs": "FCO",
+  "out": [
+   "ITA TUN 19:10 → FCO",
+   "14h layover at Rome",
+   "ITA FCO → GRU 18:40 (7 Dec)"
+  ],
+  "ret": [
+   "(return chosen by Google)"
+  ],
+  "dur_out": "27h 30m",
+  "dur_ret": "-",
+  "days_in_brazil": 15,
+  "baggage": "-",
+  "fees": "-",
+  "stage": "Advertised (Google Flights, before Google rate-limited this IP)",
+  "url": null,
+  "search_url": "https://www.google.com/travel/flights?hl=en&curr=TND&gl=TN&q=Flights%20from%20TUN%20to%20GRU%20on%202026-12-06%20through%202026-12-22%20round%20trip%20economy",
+  "shots": [],
+  "ts": "2026-12-01T19:45Z",
+  "risk": "Same Rome transit as the verified ITA fares."
+ },
+ {
+  "id": "LH-MUC-FCO-0512-2412",
+  "cat": "E",
+  "visa": "RED",
+  "price_usd": 839.97,
+  "provider": "eDreams (results page, non-member); KAYAK $840",
+  "payment": "-",
+  "dest": "GRU",
+  "out_date": "2026-12-05",
+  "ret_date": "2026-12-24",
+  "airline": "Lufthansa + ITA Airways",
+  "stops": "2 / 1",
+  "hubs": "MUC, FCO",
+  "out": [
+   "LH 1745 TUN 18:25 → MUC 20:40",
+   "LH 1872 MUC 21:40 → FCO 23:10 (intra-Schengen flight)",
+   "11h 25m layover at Rome",
+   "LH 5238 (op. ITA) FCO 10:35 → GRU 18:40 (6 Dec)"
+  ],
+  "ret": [
+   "AZ 679 GRU 20:40 (24 Dec) → FCO 11:35 (25 Dec)",
+   "5h 25m layover at Rome FCO",
+   "AZ 866 FCO 17:00 → TUN 18:20 (25 Dec)"
+  ],
+  "dur_out": "28h 15m",
+  "dur_ret": "17h 40m",
+  "days_in_brazil": 18,
+  "baggage": "Economy Light",
+  "fees": "KAYAK sellers: eDreams $840, Justfly $996 (with bag), Booking.com $1,006, Gotogate $1,020, Mytrip $1,045",
+  "stage": "Live flight selection on KAYAK + eDreams results",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a",
+  "shots": [
+   "screenshots/kayak_c840_detail_20261201T202109.png"
+  ],
+  "ts": "2026-12-01T20:22:32.623Z",
+  "risk": "Munich → Rome is a domestic Schengen flight: you must clear Schengen immigration in Munich. Requires a Schengen visa for a Tunisian passport."
+ },
+ {
+  "id": "SELF-ORY-LIS-SSA",
+  "cat": "E",
+  "visa": "RED",
+  "price_usd": 1640,
+  "provider": "KAYAK 'Self-transfer hack'",
+  "payment": "-",
+  "dest": "SSA",
+  "out_date": "2026-12-06",
+  "ret_date": "2026-12-22",
+  "airline": "Transavia, TAP, Air Europa, Nouvelair",
+  "stops": "2 / 3",
+  "hubs": "ORY, LIS, GRU, MAD, BCN",
+  "out": [
+   "Transavia TUN → Paris ORY (self-transfer, 9h 20m)",
+   "TAP ORY → LIS (7h 30m)",
+   "TAP LIS → SSA"
+  ],
+  "ret": [
+   "Air Europa SSA → GRU → MAD",
+   "self-transfer at Barcelona",
+   "Nouvelair BCN → TUN"
+  ],
+  "dur_out": "30h 55m",
+  "dur_ret": "25h 45m",
+  "days_in_brazil": 15,
+  "baggage": "Separate tickets",
+  "fees": "-",
+  "stage": "Advertised",
+  "url": null,
+  "search_url": "https://www.kayak.com/flights/TUN-SSA/2026-12-06/2026-12-22?sort=price_a",
+  "shots": [],
+  "ts": "2026-12-01T20:05Z",
+  "risk": "Self-transfer in Paris and Barcelona means entering Schengen: Schengen visa required; no protection if a leg is missed."
+ }
+]

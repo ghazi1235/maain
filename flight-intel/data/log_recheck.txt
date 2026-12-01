@@ -1,0 +1,4 @@
+jobs 3, to run 3
+1	kayak	TUN-GRU/2026-12-05/2026-12-24	ok	61	min 840	summary $840	
+2	kayak	TUN-GRU/2026-12-07/2026-12-24	ok	61	min 878	summary $878	
+3	kayak	TUN-GRU/2026-12-08/2026-12-25	ok	4	min 1583	summary $1,583	

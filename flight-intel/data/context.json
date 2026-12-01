@@ -1,0 +1,120 @@
+{
+ "visa": [
+  {
+   "place": "Brazil (destination)",
+   "cls": "GREEN",
+   "note": "Tunisia is on Brazil's visa-exemption list (bilateral partial visa-waiver agreement, in force since 6 Aug 2004), 90 days. Carry return ticket and passport valid for the stay.",
+   "source": "en.wikipedia.org/wiki/Visa_policy_of_Brazil (citing Itamaraty agreement); La Presse Sept 2026 report on Brazil's digital visas says Tunisians remain exempt"
+  },
+  {
+   "place": "Morocco – Casablanca CMN",
+   "cls": "GREEN",
+   "note": "Tunisians are visa-free in Morocco (90 days), so even the 19h layover can be spent landside.",
+   "source": "Multiple travel-document guides; confirm on Morocco consular site"
+  },
+  {
+   "place": "Italy – Rome FCO airside",
+   "cls": "ORANGE",
+   "note": "Non-Schengen→non-Schengen transfer in Area E, no passport control. Tunisia is not on the EU common airport-transit-visa list (Visa Code Annex IV) and not on the Italian additions found in search results. Official Annex 7B could not be downloaded (site refused). Stay airside; same ticket only.",
+   "source": "Visa Code Annex IV; Italian embassy Tunis V.T.L. note; secondary guides"
+  },
+  {
+   "place": "Germany – FRA / MUC airside",
+   "cls": "ORANGE",
+   "note": "Same logic as Italy; German national ATV list not read.",
+   "source": "not verified"
+  },
+  {
+   "place": "France – CDG airside",
+   "cls": "ORANGE",
+   "note": "France keeps a national ATV list; not read.",
+   "source": "not verified"
+  },
+  {
+   "place": "Schengen entry (MUC→FCO, self-transfers)",
+   "cls": "RED",
+   "note": "Any intra-Schengen leg or self-transfer in Europe requires a Schengen visa.",
+   "source": "Schengen Borders Code"
+  },
+  {
+   "place": "Qatar – Doha / UAE – Dubai airside",
+   "cls": "GREEN",
+   "note": "Airside transfer on one ticket, no visa needed for transit.",
+   "source": "general airline transit rules; confirm with carrier"
+  }
+ ],
+ "blocked": [
+  {
+   "provider": "Google Flights",
+   "result": "Worked for 21 searches, then this server's IP got 'Oops, something went wrong' on every query (rate limit)."
+  },
+  {
+   "provider": "Kiwi.com",
+   "result": "Results page loads but its search API was refused (anti-fraud); no data."
+  },
+  {
+   "provider": "kayak.com.br (Brazilian point of sale)",
+   "result": "Security check 'Confirme que você é um usuário real' — not bypassed."
+  },
+  {
+   "provider": "Decolar",
+   "result": "CAPTCHA (captcha-delivery) on load — not bypassed."
+  },
+  {
+   "provider": "MaxMilhas",
+   "result": "Live search ran: 'Não temos voos disponíveis' for TUN–GRU. Sells Brazil-origin trips only."
+  },
+  {
+   "provider": "123milhas",
+   "result": "Host refused at network level (not in allowlist after redirect)."
+  },
+  {
+   "provider": "LATAM, GOL",
+   "result": "'Access Denied' (Akamai) to automated browser."
+  },
+  {
+   "provider": "ITA Airways, Lufthansa",
+   "result": "Cloudflare 'Just a moment' challenge — not bypassed."
+  },
+  {
+   "provider": "Expedia",
+   "result": "'Show us your human side' bot check — not bypassed."
+  },
+  {
+   "provider": "Skyscanner",
+   "result": "PerimeterX bot protection."
+  },
+  {
+   "provider": "Trip.com",
+   "result": "Redirects to verify.trip.com (blocked)."
+  },
+  {
+   "provider": "Miles (Smiles, LATAM Pass, Azul Fidelidade)",
+   "result": "Not investigated live: requires account logins; no mileage prices claimed."
+  }
+ ],
+ "agencies": [
+  {
+   "name": "Orbitz",
+   "note": "Expedia Group brand; on KAYAK the booking is completed by Orbitz, which issues and supports the ticket."
+  },
+  {
+   "name": "eDreams",
+   "note": "eDreams ODIGEO (listed on the Madrid stock exchange). Pushes paid Prime membership; decline it. Checkout showed a baggage banner that conflicts with KAYAK's fare data."
+  },
+  {
+   "name": "ITA Airways",
+   "note": "Operating airline; booking direct is the safest for schedule changes."
+  },
+  {
+   "name": "Gotogate / Mytrip",
+   "note": "Etraveli Group OTAs; known for add-on upsells; check final total."
+  }
+ ],
+ "payment": {
+  "pix": "No PIX option seen: all verified sellers are US/international sites charging USD by card. Brazilian sites that take PIX either do not sell this route (MaxMilhas) or blocked automation (Decolar, kayak.com.br, LATAM, GOL).",
+  "brazil_card": "Paying a USD price with a Brazilian card adds IOF on foreign-currency purchases plus the bank's FX spread — check your bank's current rate before choosing.",
+  "tunisia": "TND is non-convertible; a Tunisian card needs an international allowance (e.g. travel allowance) for a USD charge."
+ },
+ "recheck": "cd flight-intel && node scripts/kayak_batch.js data/jobs_recheck.json 1 --force && python3 scripts/build_dashboard.py"
+}

@@ -1,0 +1,36 @@
+{
+ "tag": "c887",
+ "search_url": "https://www.kayak.com/flights/TUN-GRU/2026-12-05/2026-12-24?sort=price_a",
+ "card": "Go to next result\nGo to previous result\nGo to price section\nGo to result details\nCompare flights once the results have fully loaded.\n7:10 pm – 6:40 pm+1\nITA Airways\n1 stop\nFCO\n 14h 00m layover, Rome Fiumicino\n27h 30m\nTUN\n-\nGRU\n8:40 pm – 6:20 pm+1\nITA Airways\n1 stop\nFCO\n 5h 25m layover, Rome Fiumicino\n17h 40m\nGRU\n-\nTUN\n-10% with the code TRAVELDAY\n1\n$887\nEconomy Light\nSelect",
+ "price_usd": 887,
+ "detail": "Go to next result\nGo to previous result\nGo to price section\nGo to result details\nCompare\n7:10 pm – 6:40 pm+1\nITA Airways\n1 stop\nFCO\n 14h 00m layover, Rome Fiumicino\n27h 30m\nTUN\n-\nGRU\n8:40 pm – 6:20 pm+1\nITA Airways\n1 stop\nFCO\n 5h 25m layover, Rome Fiumicino\n17h 40m\nGRU\n-\nTUN\n-10% with the code TRAVELDAY\n1\n$887\nEconomy Light\nSelect\nDepart • Sat, Dec 5\n27h 30m\nITA Airways 867\nAirbus A320neo\n7:10 pm\nTunis Carthage (TUN)\n1h 25m\n8:35 pm\nRome Fiumicino (FCO)\n14h 00m•Change planes in Rome (FCO)\nLong layover\nITA Airways 678\nAirbus A350-900\n10:35 am\nRome Fiumicino (FCO)\nDeparts Sun, Dec 6\n12h 05m\n6:40 pm\nSao Paulo Guarulhos Intl (GRU)\nReturn • Thu, Dec 24\n17h 40m\nITA Airways 679\nAirbus A350-900\n8:40 pm\nSao Paulo Guarulhos Intl (GRU)\n10h 55m\nOvernight flight\n11:35 am\nRome Fiumicino (FCO)\nArrives Fri, Dec 25\n5h 25m•Change planes in Rome (FCO)\nLong layover\nITA Airways 866\nAirbus A319\n5:00 pm\nRome Fiumicino (FCO)\n1h 20m\n6:20 pm\nTunis Carthage (TUN)\n23 deals from\n$887\nSelect",
+ "flight_numbers": [
+  "ITA Airways 867",
+  "ITA Airways 678",
+  "ITA Airways 679",
+  "ITA Airways 866"
+ ],
+ "providers": [
+  {
+   "provider": "23 deals from",
+   "price": 887
+  }
+ ],
+ "dealsText": "Ask AI\n$887\neDreams\nBook\n75% complete.\nStep 1: Choose a fare\nSee baggage size and weight limit.Total prices may include estimated baggage fees and flexibility. Some options may require added baggage or flexibility when checking out. Check terms and conditions on the booking site.\nChoose a fare\nEconomy Light\n$887\n1 carry-on bag\nChecked bag for a fee\nSeat selection for a fee\nEconomy Cabin\n$1,023\n1 carry-on bag\n1 checked bag\nEconomy Cabin\n$1,098\n1 carry-on bag\n1 checked bag\nFare and baggage fees apply to the entire trip.\nShow fare details\nStep 2: Choose where to book\nKAYAK compares hundreds of travel sites at once to show prices available for your trip.\nBooking.com\nAd\n$1,006\nBook\neDreams\nLowest price\n$887\nBook\nExpedia\n$927\nBook\nOrbitz\nInstant Book\n$927\nBook on KAYAK\nTravelocity\n$927\nBook\nOrbitz\n$927\nBook\nITA Airways\nAirline\n$929\nBook\nTrip.com\n$934\nBook\nGotogate\n$993\nBook\nBooking.com\n$1,006\nBook\nMytrip\n$1,007\nBook\nJustfly.com\n$1,015\nBook\nFlightHub\n$1,015\nBook\nPriceline\n$1,044\nBook\nKiwi.com\n$1,071\nBook\nBudgetAir\n$2,009\nBook\nTunis to Sao Paulo\nRound-trip, 1 Traveler\nTUN → GRU\nSat, Dec 5\n1 stop • 27h 30m\n7:10 pm - 8:35 pm(1h 25m)\nCarthage (TUN) - Fiumicino (FCO)\nITA Airways 867\nEconomy\nNarrow-body jet\nAirbus A320neo\n14h 00m•Change planes in Rome (FCO)\nLong layover\n10:35 am - 6:40 pm(12h 05m)\nDeparts Sun, Dec 6\nFiumicino (FCO) - Guarulhos Intl (GRU)\nITA Airways 678\nEconomy\nWide-body jet\nAirbus A350-900\nGRU → TUN\nThu, Dec 24\n1 stop • 17h 40m\n8:40 pm - 11:35 am(10h 55m)\nArrives Fri, Dec 25\nGuarulhos Intl (GRU) - Fiumicino (FCO)\nOvernight flight\nITA Airways 679\nEconomy\nWide-body jet\nAirbus A350-900\n5h 25m•Change planes in Rome (FCO)\nLong layover\n5:00 pm - 6:20 pm(1h 20m)\nFiumicino (FCO) - Carthage (TUN)\nITA Airways 866\nEconomy\nNarrow-body jet\nAirbus A319",
+ "landing": "chrome-error://chromewebdata/",
+ "landText": "",
+ "failed": {
+  "w.usabilla.com": 1,
+  "www.googletagservices.com": 1,
+  "www.googletagmanager.com": 1,
+  "72164059993b.cdn4.forter.com": 1,
+  "d2lxqodqbpy7c2.cloudfront.net": 1,
+  "cdn1.affirm.com": 1,
+  "flights-us.gotogate.com": 1
+ },
+ "shots": [
+  "screenshots/kayak_c887_detail_20261201T202337.png",
+  "screenshots/kayak_c887_landing_20261201T202430.png"
+ ],
+ "ts": "2026-12-01T20:24:30.740Z"
+}
