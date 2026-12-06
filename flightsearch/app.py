@@ -31,7 +31,7 @@ if ranked:
             and (not sp_only or r.destination in E.SAO_PAULO)]
     df = pd.DataFrame([{"EUR": r.eur, "TND": r.tnd, "BRL": r.brl, "Out": r.out_date, "Back": r.ret_date, "Route": r.route,
                         "Airlines": r.airlines, "Stops": r.stops, "Ticket / protection": r.ticket, "Visa (TN passport)": r.visa,
-                        "Price status": r.verified, "Provider": r.provider,
+                        "Price status": r.verified, "Provider": r.provider, "Sellers (Cheapflights)": r.sellers,
                         "Book": r.booking_url.split(" || ")[0]} for r in rows])
     st.subheader(f"{len(df)} results (ranked by total EUR)")
     st.dataframe(df, use_container_width=True, column_config={"Book": st.column_config.LinkColumn("Book")}, hide_index=True)

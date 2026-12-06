@@ -32,6 +32,7 @@ class Flight:
     stops: int
     booking_url: str
     ticket: str = "single ticket (protected)"
+    sellers: str = ""
     verified: str = "live price from provider (not checkout-verified)"
     visa: str = ""
     eur: float = 0
@@ -61,7 +62,7 @@ def normalize(f: Flight) -> Flight:
     return f
 
 def visa_note(route: str, ticket: str) -> str:
-    hubs = [a for leg in route.split("|") for a in leg.strip().split("-")[1:-1]]
+    hubs = [a for leg in route.split("|") for a in leg.strip().split("-")[1:-1] if a not in BR_AIRPORTS and a not in ("CGH", "SDU")]
     notes = []
     for h in hubs:
         if h in US_CA: notes.append(VISA_TRANSIT[US_CA[h]])
@@ -112,6 +113,37 @@ def ff_oneway(o, d, day, cur="EUR"):
     from fast_flights import create_query, get_flights, FlightQuery, Passengers
     q = create_query(flights=[FlightQuery(date=day, from_airport=o, to_airport=d)], trip="one-way", passengers=Passengers(adults=1), currency=cur)
     return q.url(), list(get_flights(q))
+
+
+CF_JS = Path(__file__).with_name("cheapflights.js")
+OTA_SELLERS = {"EDREAMSAIR", "GOTOGATE", "MYTRIP", "OPODO", "TRIPAIR", "KIWI", "BUDGETAIR", "FLIGHTNETWORK", "TRIP", "TRAVELUP"}
+
+async def cheapflights(queries, timeout=80):
+    """Cheapflights.com (Kayak network) via Playwright; each query = dict(o,d,out,ret)."""
+    name = "Cheapflights (Playwright)"
+    if not queries: return []
+    try:
+        pr = await asyncio.create_subprocess_exec("node", str(CF_JS), json.dumps(queries), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        out, err = await asyncio.wait_for(pr.communicate(), timeout)
+        runs = json.loads(out or b"[]")
+    except Exception as e:
+        health(name, "error", f"{type(e).__name__}: {e}"); return []
+    fl = []
+    for run in runs:
+        q = run["q"]
+        for x in run["results"]:
+            legs = x["legs"]; s0 = x["sellers"][0]
+            route = "-".join([legs[0][0]["o"]] + [sg["d"] for sg in legs[0]] + [sg["d"] for sg in legs[1]]) if len(legs) == 2 else "-".join([legs[0][0]["o"]] + [sg["d"] for sg in legs[0]])
+            airlines = ",".join(dict.fromkeys(sg["al"] for l in legs for sg in l))
+            ticket = ("HACKER FARE: separate tickets — connection NOT protected" if x["hacker"] else
+                      "round-trip single itinerary" + (f" (sold by OTA {s0['seller']}: confirm protection on seller page)" if s0["seller"] in OTA_SELLERS else " (protected)"))
+            f = Flight(f"Cheapflights → {s0['seller']}", q["o"], legs[0][-1]["d"], q["out"], q.get("ret"), float(s0["price"]), s0["cur"],
+                       airlines, route, sum(len(l) - 1 for l in legs), s0["url"] or x["share"], ticket=ticket,
+                       sellers="; ".join(f"{s['seller']} {s['price']} {s['cur']}" for s in x["sellers"][:6]))
+            f.visa = visa_note(route, "self" if x["hacker"] else ticket)
+            fl.append(normalize(f))
+        health(name, "ok" if run["results"] else "no results", f"{q['o']}-{q['d']} {q['out']}/{q.get('ret')}: {run.get('status')} {len(run['results'])} itineraries {run.get('error') or ''}")
+    return fl
 
 
 async def call(provider, fn, *a):
@@ -194,8 +226,19 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
     for h in hubs:
         tasks += [("fli", f"hub1:{h}", bdt, None, call("fli (Google Flights)", fli_oneway, origin, h, bdt)),
                   ("fli", f"hub2:{h}", bdt, None, call("fli (Google Flights)", fli_oneway, h, bd, bdt))]
-    log(f"Phase 2: {len(tasks)} live itinerary queries in parallel")
+    cf_q = []
+    for city, codes in (("SAO", SAO_PAULO), ("RIO", {"GIG", "SDU"})):
+        o = next((x for x in best_out if x[1] in codes), None)
+        if not o and city == "SAO": o = (0, "GRU", S(dep_from))
+        if not o: continue
+        od = date.fromisoformat(o[2])
+        rets_ok = [x for x in best_ret if x[1] in codes and stay[0] <= (date.fromisoformat(x[2]) - od).days <= stay[1]]
+        for r in (list(dict.fromkeys(x[2] for x in rets_ok))[:2] if city == "SAO" else [x[2] for x in rets_ok][:1]) or [S(od + timedelta(days=stay[0]))]:
+            cf_q.append(dict(o=origin, d=city, out=o[2], ret=r))
+    log(f"Phase 2: {len(tasks)} Google queries + {len(cf_q)} Cheapflights browser searches in parallel {cf_q}")
+    cf_task = asyncio.create_task(cheapflights(cf_q))
     results = await asyncio.gather(*[t[4] for t in tasks])
+    cf_flights = await cf_task
 
     legs = {"out": [], "ret": [], "rt": []}; hub = {}
     for (prov, kind, dt, rdt, _), res in zip(tasks, results):
@@ -238,10 +281,17 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
             f.visa = visa_note(f"{x.route}-{y.route[4:]}", "self")
             combos.append(normalize(f))
 
-    # dedupe + rank
-    uniq = {}
+    combos += cf_flights
+    # dedupe across providers + seller comparison + cross-verification
+    uniq, seen = {}, {}
     for f in combos:
-        if f.key() not in uniq or f.eur < uniq[f.key()].eur: uniq[f.key()] = f
+        k = f.key(); seen.setdefault(k, {})
+        p = f.provider.split(" → ")[0].split(" + ")[0]
+        seen[k][p] = min(seen[k].get(p, 1e9), f.eur)
+        if k not in uniq or f.eur < uniq[k].eur: uniq[k] = f
+    for k, f in uniq.items():
+        if len(seen[k]) > 1:
+            f.verified = "CROSS-CHECKED: " + ", ".join(f"{p} €{v:.0f}" for p, v in sorted(seen[k].items(), key=lambda kv: kv[1]))
     ranked = sorted(uniq.values(), key=lambda f: (f.eur, 0 if f.destination in SAO_PAULO else 1))
     save(ranked)
     log(f"Phase 3: {len(ranked)} unique round-trip combinations ranked")
@@ -256,7 +306,7 @@ STATIC_STATUS = [  # recorded from real probes in this environment
     ("LetsFG MCP (letsfg.co/mcp)", "requires authorization", "HTTP 401: OAuth or Developer API key required"),
     ("letsfg (pip)", "not installed", "dependency build failure (ratelimit wheel); MCP needs auth anyway"),
     ("Kiwi / Skypicker", "not integrated", "public API needs an API key; not bypassed"),
-    ("Skyscanner, Kayak, Momondo, Expedia, Trip.com, eDreams, Decolar, Cheapflights", "not integrated", "bot protection; browser automation not attempted in this build"),
+    ("Skyscanner, Kayak, Momondo, Expedia, Trip.com, eDreams, Decolar", "not integrated", "bot protection; browser automation not attempted in this build"),
     ("ITA Matrix, AZair, FlightConnections", "not integrated", "not attempted in this build"),
     ("OpenFlights", "reference data", "airport data via fli's bundled airport DB"),
 ]
@@ -264,5 +314,5 @@ STATIC_STATUS = [  # recorded from real probes in this environment
 if __name__ == "__main__":
     ranked, _ = asyncio.run(search())
     for f in ranked[:15]:
-        print(f"{f.eur:8.0f} EUR {f.tnd:8.0f} TND {f.brl:8.0f} BRL | {f.out_date}->{f.ret_date} | {f.route} | {f.airlines} | {f.ticket} | {f.visa}")
+        print(f"{f.eur:8.0f} EUR {f.tnd:8.0f} TND {f.brl:8.0f} BRL | {f.out_date}->{f.ret_date} | {f.route} | {f.airlines} | {f.ticket} | {f.visa} | {f.verified} | {f.sellers[:80]}")
     for s in provider_status(): print(s)
