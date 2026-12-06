@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunis to Brazil Flights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and clear: a son/daughter's travel brief for their mother
+   IDEA an airline boarding pass: the best fare printed as a real pass, others as stubs
+   PICTURE the boarding pass for the cheapest fare: both directions, stopovers, price stub
+   COLOUR white ground, ink, Tunisian red header field, Brazil yellow price stub, green for protected
+   TYPE Barlow Condensed (airport signage) + Barlow
+   LAYOUT red band with title, pass across full width; options as ticket rows; checklist; phone stacks pass then stub */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#16181b,#eceae6);--mut:light-dark(#5b6067,#a5a8ad);--line:light-dark(#e3e1dc,#2c2e31);--card:light-dark(#ffffff,#1b1d20);--red:#e70013;--yel:#ffdf00;--grn:light-dark(#00843a,#3ccf74);--amb:light-dark(#9a5b00,#f0b44c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+header{background:var(--red);color:#fff;padding-bottom:clamp(100px,11vw,130px)!important}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);text-wrap:balance;max-width:20ch}
+header p{margin:12px 0 0;font-size:17px;max-width:62ch;color:#fff}
+h2{font-size:32px;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.pass{margin-top:calc(-1 * clamp(60px,7vw,80px));display:grid;grid-template-columns:minmax(0,1fr) 290px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.45);overflow:hidden}
+.legs{padding:24px 28px}
+.leg+.leg{border-top:2px dashed var(--line);margin-top:20px;padding-top:20px}
+.lh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.lh b{color:var(--ink);font-weight:600}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:8px 0 6px}
+.code{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(40px,6vw,60px);line-height:1}
+.code small{display:block;font:500 14px Barlow,sans-serif;color:var(--mut)}
+.code.r{text-align:right}
+.track{position:relative;height:34px;display:flex;align-items:center;justify-content:space-evenly}
+.track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--ink);opacity:.35}
+.stop{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:1px 10px;font:600 14px Barlow,sans-serif;white-space:nowrap}
+.stop.long{border-color:var(--amb);color:var(--amb)}
+.times{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.times span{white-space:nowrap}
+.note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--amb) 12%,transparent);font-size:15px}
+.stub{background:var(--yel);color:#16181b;padding:24px;display:flex;flex-direction:column;gap:6px;border-left:2px dashed rgba(0,0,0,.35)}
+.stub .big{font-size:clamp(56px,7vw,76px)}
+.stub .alt{font:600 18px Barlow,sans-serif}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;width:max-content;max-width:100%}
+.b-safe{background:color-mix(in srgb,var(--grn) 15%,transparent);color:var(--grn)}
+.b-ota,.b-two{background:color-mix(in srgb,var(--amb) 14%,transparent);color:var(--amb)}
+.b-self{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.stub .badge{background:#16181b;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stub .btn{background:#16181b;margin-top:auto}
+.small{font-size:14px;color:var(--mut)}
+.stub .small{color:#3b3b33}
+.opts{display:grid;gap:14px}
+.opt{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.opt.k-safe{border-left-color:var(--grn)}.opt.k-ota,.opt.k-two{border-left-color:var(--amb)}.opt.k-self{border-left-color:var(--red)}
+.opt .big{font-size:40px}
+.opt .alt{font-size:14px;color:var(--mut);white-space:nowrap}
+.opt p{margin:4px 0 0;font-size:15px}
+.dir{font-weight:600}
+.dir span{font-weight:400;color:var(--mut)}
+.links a{color:var(--ink);font-size:14px;margin-right:12px}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;padding:0;margin:0;list-style:none}
+.check li{border-top:3px solid var(--ink);padding-top:10px}
+.check b{display:block;font-size:17px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){.pass{grid-template-columns:minmax(0,1fr)}.stub{border-left:0;border-top:2px dashed rgba(0,0,0,.35)}.opt{grid-template-columns:minmax(0,1fr)}.opt .btn{justify-self:start}}
+@media(max-width:480px){.legs{padding:18px 16px}.stop{font-size:13px;padding:1px 7px}.route{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.pass{animation:rise .5s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="title">Tunis to Brazil: the cheapest round trip we found</h1>
+  <p id="lead">One adult, economy, 15 to 20 days in Brazil. Prices were checked live on Google Flights and Cheapflights.</p>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="pass" id="pass"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>Other options</h2>
+  <p class="sub">Sorted by total price for the round trip. Green border means one protected ticket; yellow means check details; red means separate tickets.</p>
+  <div class="opts" id="opts"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Before you pay</h2>
+  <p class="sub">These points were not checked automatically.</p>
+  <ul class="check">
+    <li><b>Visa for Brazil</b>Check if a Tunisian passport needs a visa for Brazil on the Brazilian embassy or gov.br site before booking.</li>
+    <li><b>Schengen visa dates</b>For stopovers in Europe, her Schengen visa must be valid on the travel dates. Leaving the airport needs a multiple-entry visa if she already used it.</li>
+    <li><b>Bags</b>Cheapest fares often include only a cabin bag. Check the checked-bag price on the booking page.</li>
+    <li><b>Prices move</b>Prices change during the day. If the price on the booking page is different, the page shows the real one.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D = __DATA__;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt = s => { if (!s) return ""; const [d, tm] = s.split(" "); const [y, m, dd] = d.split("-").map(Number); const w = new Date(y, m - 1, dd).getDay(); return `${DAY[w]} ${dd} ${MON[m - 1]}${tm ? ", " + tm : ""}`; };
+const n = x => Number(x).toLocaleString("en-US");
+const KIND = {safe: "One protected ticket", ota: "Agency booking", two: "Two one-way tickets", self: "Separate tickets"};
+const city = {TUN:"Tunis",GRU:"São Paulo",VCP:"Campinas",GIG:"Rio de Janeiro",FCO:"Rome",CDG:"Paris",MAD:"Madrid",LIS:"Lisbon",FRA:"Frankfurt",MUC:"Munich",IST:"Istanbul",BCN:"Barcelona"};
+const layNote = l => l.filter(x => x.h >= 8).map(x => `${esc(x.h)} h in ${esc(x.city)}`).join(", ");
+
+const legHTML = (L, label) => !L ? "" : `
+  <div class="leg">
+    <div class="lh"><span><b>${label}</b> · ${esc(L.flights.join(" · "))}</span><span>${L.stops.length ? L.stops.length + " stop" + (L.stops.length > 1 ? "s" : "") : "Nonstop"}</span></div>
+    <div class="route">
+      <div class="code">${esc(L.from)}<small>${esc(city[L.from] || "")}</small></div>
+      <div class="track">${L.lay.map(x => `<span class="stop${x.h >= 8 ? " long" : ""}">${esc(x.at)} ${esc(x.h)}h</span>`).join("")}</div>
+      <div class="code r">${esc(L.to)}<small>${esc(city[L.to] || "")}</small></div>
+    </div>
+    <div class="times"><span>Leaves ${esc(fmt(L.dep))}</span><span>Arrives ${esc(fmt(L.arr))}</span></div>
+    ${L.lay.some(x => x.h >= 8) ? `<p class="note">Long stopover: ${layNote(L.lay)}. With a valid Schengen visa she can leave the airport and sleep at a hotel; the fare does not include the hotel.</p>` : ""}
+  </div>`;
+
+const best = D.opts[0];
+if (best) {
+  document.getElementById("title").textContent = `Tunis to ${best.dest} for €${n(best.eur)} round trip`;
+  document.getElementById("lead").textContent = `${best.air.join(" and ")}, ${fmt(best.out?.dep).split(",")[0]} to ${fmt(best.ret?.dep).split(",")[0]}. That is ${n(best.tnd)} Tunisian dinars. One adult, economy; prices checked live.`;
+  document.getElementById("pass").innerHTML = `
+    <div class="legs">${legHTML(best.out, "Going")}${legHTML(best.ret, "Coming back")}</div>
+    <div class="stub">
+      <span class="badge">${esc(KIND[best.kind])}</span>
+      <div class="big">€${n(best.eur)}</div>
+      <div class="alt">${n(best.tnd)} TND</div>
+      <div class="alt">R$ ${n(best.brl)}</div>
+      <p class="small" style="margin:6px 0 10px">${esc(best.plain)}${best.check ? " " + esc(best.check) + "." : ""}</p>
+      <a class="btn" href="${esc(best.url)}" target="_blank" rel="noopener">Open on ${esc(best.where.split(" (")[0])}</a>
+    </div>`;
+}
+
+const dirLine = (L, label) => !L ? "" : `<div class="dir">${label}: ${esc(L.from)} → ${esc(L.to)} <span>${esc(fmt(L.dep))}${L.stops.length ? " · via " + esc(L.stops.join(", ")) : ""}${layNote(L.lay) ? " · " + layNote(L.lay) : ""}</span></div>`;
+document.getElementById("opts").innerHTML = D.opts.slice(1).map(o => `
+  <article class="opt k-${o.kind}">
+    <div><div class="big">€${n(o.eur)}</div><div class="alt">${n(o.tnd)} TND · R$ ${n(o.brl)}</div></div>
+    <div>
+      <span class="badge b-${o.kind}">${esc(KIND[o.kind])}</span>
+      ${dirLine(o.out, "Going")}${dirLine(o.ret, "Back")}
+      <p>${esc(o.air.join(", "))}. ${esc(o.plain)}${o.check ? " " + esc(o.check) + "." : ""}</p>
+      ${o.links.length > 1 ? `<div class="links">${o.links.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Ticket ${i + 1}</a>`).join("")}</div>` : ""}
+    </div>
+    <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">${o.links.length > 1 ? "Ticket 1" : "Open"}</a>
+  </article>`).join("") || `<p class="sub">No other options in this search.</p>`;
+
+document.getElementById("foot").innerHTML = `Searched ${esc(D.when)} across ${esc(n(D.n))} itineraries. ${esc(D.fx)}. Prices are live search results and are confirmed only on the booking page.`;
+}
+</script>
+</body>
+</html>

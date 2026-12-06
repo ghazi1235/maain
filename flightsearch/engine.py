@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import asyncio, hashlib, json, sqlite3, time, urllib.request
 from dataclasses import dataclass, field, asdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 DB = Path(__file__).with_name("flights.db")
@@ -33,6 +33,9 @@ class Flight:
     booking_url: str
     ticket: str = "single ticket (protected)"
     sellers: str = ""
+    dep: str = ""            # first departure (local time)
+    arr: str = ""            # last arrival (local time)
+    detail: str = "[]"       # JSON list of segments [from, to, dep, arr, flight]
     verified: str = "live price from provider (not checkout-verified)"
     visa: str = ""
     eur: float = 0
@@ -57,16 +60,19 @@ def fx() -> dict:
 
 def normalize(f: Flight) -> Flight:
     r = fx()
-    eur = f.price / r.get(f.currency, float("nan"))
+    eur = (f.price or float("nan")) / r.get(f.currency, float("nan"))
     f.eur, f.tnd, f.brl = round(eur, 2), round(eur * r.get("TND", float("nan")), 2), round(eur * r.get("BRL", float("nan")), 2)
     return f
 
-def visa_note(route: str, ticket: str) -> str:
+def visa_note(route: str, ticket: str, schengen_visa: bool = False) -> str:
     hubs = [a for leg in route.split("|") for a in leg.strip().split("-")[1:-1] if a not in BR_AIRPORTS and a not in ("CGH", "SDU")]
     notes = []
     for h in hubs:
         if h in US_CA: notes.append(VISA_TRANSIT[US_CA[h]])
-        elif h in SCHENGEN and "self" in ticket: notes.append(f"{h}: self-transfer in Schengen = landside entry, Schengen visa REQUIRED")
+        elif h in SCHENGEN and (f"at {h}" in ticket or ticket == "self"):
+            notes.append(f"{h}: self-transfer = enter Schengen & re-check bags — OK only with a VALID multi-entry Schengen visa covering these dates" if schengen_visa
+                         else f"{h}: self-transfer in Schengen = landside entry, Schengen visa REQUIRED")
+        elif h == "IST" and ("at IST" in ticket or ticket == "self"): notes.append("IST: self-transfer = enter Turkey (TN passport visa-free status UNVERIFIED)")
     if notes: return "; ".join(dict.fromkeys(notes))
     return ("airside transit via " + ",".join(dict.fromkeys(hubs)) + " — transit rules UNVERIFIED; Brazil entry for TN passport UNVERIFIED") if hubs else "nonstop — Brazil entry for TN passport UNVERIFIED"
 
@@ -115,6 +121,7 @@ def ff_oneway(o, d, day, cur="EUR"):
     return q.url(), list(get_flights(q))
 
 
+CF_SCHENGEN = [False]
 CF_JS = Path(__file__).with_name("cheapflights.js")
 OTA_SELLERS = {"EDREAMSAIR", "GOTOGATE", "MYTRIP", "OPODO", "TRIPAIR", "KIWI", "BUDGETAIR", "FLIGHTNETWORK", "TRIP", "TRAVELUP"}
 
@@ -139,16 +146,23 @@ async def cheapflights(queries, timeout=80):
                       "round-trip single itinerary" + (f" (sold by OTA {s0['seller']}: confirm protection on seller page)" if s0["seller"] in OTA_SELLERS else " (protected)"))
             f = Flight(f"Cheapflights → {s0['seller']}", q["o"], legs[0][-1]["d"], q["out"], q.get("ret"), float(s0["price"]), s0["cur"],
                        airlines, route, sum(len(l) - 1 for l in legs), s0["url"] or x["share"], ticket=ticket,
-                       sellers="; ".join(f"{s['seller']} {s['price']} {s['cur']}" for s in x["sellers"][:6]))
-            f.visa = visa_note(route, "self" if x["hacker"] else ticket)
+                       sellers="; ".join(f"{s['seller']} {s['price']} {s['cur']}" for s in x["sellers"][:6]),
+                       detail=json.dumps([[sg["o"], sg["d"], sg["dep"], sg["arr"], f'{sg["al"]}{sg["fn"]}'] for l in legs for sg in l]))
+            f.visa = visa_note(route, "self" if x["hacker"] else ticket, CF_SCHENGEN[0])
             fl.append(normalize(f))
         health(name, "ok" if run["results"] else "no results", f"{q['o']}-{q['d']} {q['out']}/{q.get('ret')}: {run.get('status')} {len(run['results'])} itineraries {run.get('error') or ''}")
     return fl
 
 
+SCHENGEN_HUBS = ("FCO", "MXP", "CDG", "ORY", "MAD", "BCN", "LIS", "OPO", "FRA", "MUC", "AMS", "BRU", "IST")
+_SEM = None
+
 async def call(provider, fn, *a):
+    global _SEM
+    _SEM = _SEM or asyncio.Semaphore(10)
     try:
-        r = await asyncio.wait_for(asyncio.to_thread(fn, *a), TIMEOUT)
+        async with _SEM:
+            r = await asyncio.wait_for(asyncio.to_thread(fn, *a), TIMEOUT)
         return r
     except Exception as e:
         health(provider, "error", f"{type(e).__name__}: {e}")
@@ -158,10 +172,14 @@ async def call(provider, fn, *a):
 def fli_to_flights(res, provider, out_date, ret_date=None):
     fl = []
     for f in (res or {}).get("flights", []):
+        if not f.get("price"): continue  # unpriced rows are not real offers
         legs = f["legs"]
         route = "-".join([_code(legs[0], "departure")] + [_code(l, "arrival") for l in legs])
         fl.append(Flight(provider, route[:3], route[-3:], out_date, ret_date, f["price"], f["currency"],
-                         ",".join(dict.fromkeys(l["airline_code"] for l in legs)), route, len(legs) - 1, f.get("booking_url") or res.get("booking_url", "")))
+                         ",".join(dict.fromkeys(l["airline_code"] for l in legs)), route, len(legs) - 1, f.get("booking_url") or res.get("booking_url", ""),
+                         dep=str(legs[0].get("departure_time", "")), arr=str(legs[-1].get("arrival_time", "")),
+                         detail=json.dumps([[_code(l, "departure"), _code(l, "arrival"), str(l.get("departure_time", "")), str(l.get("arrival_time", "")),
+                                             f'{l.get("airline_code", "")}{l.get("flight_number", "")}'] for l in legs])))
     return fl
 
 _NAME2IATA: dict = {}
@@ -190,7 +208,8 @@ def ff_to_flights(url_res, out_date, ret_date=None):
 
 
 # ---------- controller ----------
-async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15, 20), hubs=("FCO", "CDG", "MAD", "LIS", "IST"), log=print):
+async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15, 20), hubs=None, schengen_visa=False, log=print):
+    hubs = hubs or (SCHENGEN_HUBS if schengen_visa else ("FCO", "CDG", "MAD", "LIS", "IST"))
     dests = dests or list(BR_AIRPORTS)
     today = date.today()
     dep_from = dep_from or today + timedelta(days=5); dep_to = dep_to or today + timedelta(days=6)
@@ -221,11 +240,18 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
     # round-trip single-ticket attempts on the best airport/date combos
     for (d, o_dt), (d2, r_dt) in [(a, b) for a in out_pairs[:2] for b in ret_pairs[:2] if a[0] == b[0]][:3]:
         tasks.append(("fli", "rt", o_dt, r_dt, call("fli round-trip (Google Flights)", fli_roundtrip, origin, d, o_dt, r_dt)))
-    # self-transfer via hubs to the cheapest Brazilian airport (separate tickets)
+    # self-transfer via European/Turkish hubs (separate tickets), both directions; 2nd leg same day or next day
     bd, bdt = out_pairs[0]
+    rd, rdt = next(((d, dt) for d, dt in ret_pairs if stay[0] <= (date.fromisoformat(dt) - date.fromisoformat(bdt)).days <= stay[1]), ret_pairs[0])
+    nxt = lambda dt: S(date.fromisoformat(dt) + timedelta(days=1))
     for h in hubs:
-        tasks += [("fli", f"hub1:{h}", bdt, None, call("fli (Google Flights)", fli_oneway, origin, h, bdt)),
-                  ("fli", f"hub2:{h}", bdt, None, call("fli (Google Flights)", fli_oneway, h, bd, bdt))]
+        tasks.append(("fli", f"st:out1:{h}", bdt, None, call("fli (Google Flights)", fli_oneway, origin, h, bdt)))
+        tasks.append(("fli", f"st:ret1:{h}", rdt, None, call("fli (Google Flights)", fli_oneway, rd, h, rdt)))
+        for dt in (bdt, nxt(bdt)):
+            for b in dict.fromkeys((bd, "GRU")):
+                tasks.append(("fli", f"st:out2:{h}", dt, None, call("fli (Google Flights)", fli_oneway, h, b, dt)))
+        for dt in (rdt, nxt(rdt)):
+            tasks.append(("fli", f"st:ret2:{h}", dt, None, call("fli (Google Flights)", fli_oneway, h, origin, dt)))
     cf_q = []
     for city, codes in (("SAO", SAO_PAULO), ("RIO", {"GIG", "SDU"})):
         o = next((x for x in best_out if x[1] in codes), None)
@@ -236,6 +262,7 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
         for r in (list(dict.fromkeys(x[2] for x in rets_ok))[:2] if city == "SAO" else [x[2] for x in rets_ok][:1]) or [S(od + timedelta(days=stay[0]))]:
             cf_q.append(dict(o=origin, d=city, out=o[2], ret=r))
     log(f"Phase 2: {len(tasks)} Google queries + {len(cf_q)} Cheapflights browser searches in parallel {cf_q}")
+    CF_SCHENGEN[0] = schengen_visa
     cf_task = asyncio.create_task(cheapflights(cf_q))
     results = await asyncio.gather(*[t[4] for t in tasks])
     cf_flights = await cf_task
@@ -245,8 +272,8 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
         fl = fli_to_flights(res, "fli (Google Flights)", dt, rdt) if prov == "fli" else ff_to_flights(res, dt)
         if res is not None:
             health("fli (Google Flights)" if prov == "fli" else "fast-flights (Google Flights)", "ok", f"live query {kind} {dt} -> {len(fl)} results")
-        if kind.startswith("hub"):
-            hub.setdefault(kind.split(":")[1], {})[kind[3]] = fl; continue
+        if kind.startswith("st:"):
+            _, part, h = kind.split(":"); hub.setdefault(h, {}).setdefault(part, []).extend(fl); continue
         if kind == "rt" and res is not None and not fl:
             health("fli round-trip (Google Flights)", "no results", "Google returned 0 round-trip itineraries for this route/date")
         legs[kind] += fl
@@ -256,30 +283,40 @@ async def search(origin="TUN", dests=None, dep_from=None, dep_to=None, stay=(15,
     # 3) COMBINE: round-trip singles + (one-way out + one-way back) + self-transfer via hubs
     combos: list[Flight] = []
     for f in legs["rt"]:
-        f.ticket = "round-trip single ticket (protected)"; f.stops = max(0, f.stops - 1); f.visa = visa_note(f.route, f.ticket); combos.append(f)
-    outs_s = sorted(legs["out"], key=lambda f: f.eur)[:6]; rets_s = sorted(legs["ret"], key=lambda f: f.eur)[:6]
+        f.ticket = "round-trip single ticket (protected)"; f.stops = max(0, f.stops - 1); f.visa = visa_note(f.route, f.ticket, schengen_visa); combos.append(f)
+    # self-transfer one-ways: cheapest feasible pair per hub (3h..24h connection, separate tickets)
+    def st_pairs(a, b, h):
+        best = None
+        for x in a:
+            for y in b:
+                try: gap = (datetime.fromisoformat(y.dep) - datetime.fromisoformat(x.arr)).total_seconds() / 3600
+                except ValueError: continue
+                if 3 <= gap <= 24 and (best is None or x.eur + y.eur < best[0].eur + best[1].eur): best = (x, y, gap)
+        if not best: return None
+        x, y, gap = best
+        return normalize(Flight(f"{x.provider} x2", x.origin, y.destination, x.out_date, None, round(x.eur + y.eur, 2), "EUR",
+                      f"{x.airlines}+{y.airlines}", f"{x.route}-{y.route[4:]}", x.stops + y.stops + 1, f"{x.booking_url} || {y.booking_url}",
+                      ticket=f"SELF-TRANSFER at {h}: {gap:.1f}h connection, separate tickets, re-check bags, missed connection NOT covered",
+                      dep=x.dep, arr=y.arr, detail=json.dumps(json.loads(x.detail) + json.loads(y.detail))))
+    st_out, st_ret = [], []
+    for h, parts in hub.items():
+        for f in sum(parts.values(), []): normalize(f)
+        if (o := st_pairs(parts.get("out1", []), parts.get("out2", []), h)): st_out.append(o)
+        if (r := st_pairs(parts.get("ret1", []), parts.get("ret2", []), h)): st_ret.append(r)
+    for f in legs["out"] + legs["ret"]:
+        f.ticket = "one-way ticket (protected)"
+    outs_s = sorted(legs["out"], key=lambda f: f.eur)[:6] + sorted(st_out, key=lambda f: f.eur)[:6]
+    rets_s = sorted(legs["ret"], key=lambda f: f.eur)[:6] + sorted(st_ret, key=lambda f: f.eur)[:6]
     for o in outs_s:
         for r in rets_s:
             stay_d = (date.fromisoformat(r.out_date) - date.fromisoformat(o.out_date)).days
             if not (stay[0] <= stay_d <= stay[1]): continue
+            selfx = [t for t in (o.ticket, r.ticket) if t.startswith("SELF")]
+            ticket = (" + ".join(selfx) if selfx else "2 one-way tickets (each direction protected)") + ("" if o.destination == r.origin else f" — OPEN-JAW {o.destination}/{r.origin}")
             f = Flight(f"{o.provider} + {r.provider}", origin, o.destination, o.out_date, r.out_date, round(o.eur + r.eur, 2), "EUR",
-                       f"{o.airlines} / {r.airlines}", f"{o.route} | {r.route}", o.stops + r.stops, f"{o.booking_url} || {r.booking_url}",
-                       ticket="2 one-way tickets (each direction protected)" + ("" if o.destination == r.origin else f" — OPEN-JAW {o.destination}/{r.origin}"))
-            f.visa = visa_note(f.route, f.ticket); combos.append(normalize(f))
-    best_ret_eur = rets_s[0].eur if rets_s else None
-    for h, parts in hub.items():
-        a, b = parts.get("1", []), parts.get("2", [])
-        for x in a: normalize(x)
-        for y in b: normalize(y)
-        if a and b and best_ret_eur:
-            x, y = min(a, key=lambda f: f.eur), min(b, key=lambda f: f.eur)
-            r = rets_s[0]
-            f = Flight("fli (Google Flights) x3", origin, y.destination, x.out_date, r.out_date, round(x.eur + y.eur + r.eur, 2), "EUR",
-                       f"{x.airlines}+{y.airlines} / {r.airlines}", f"{x.route}-{y.route[4:]} | {r.route}", x.stops + y.stops + 1,
-                       f"{x.booking_url} || {y.booking_url} || {r.booking_url}",
-                       ticket=f"SELF-TRANSFER at {h} (unprotected, separate tickets, same-day connection NOT checked)")
-            f.visa = visa_note(f"{x.route}-{y.route[4:]}", "self")
-            combos.append(normalize(f))
+                       f"{o.airlines} / {r.airlines}", f"{o.route} | {r.route}", o.stops + r.stops, f"{o.booking_url} || {r.booking_url}", ticket=ticket,
+                       dep=o.dep, arr=r.arr, detail=json.dumps(json.loads(o.detail) + json.loads(r.detail)))
+            f.visa = visa_note(f.route, ticket, schengen_visa); combos.append(normalize(f))
 
     combos += cf_flights
     # dedupe across providers + seller comparison + cross-verification
@@ -312,7 +349,8 @@ STATIC_STATUS = [  # recorded from real probes in this environment
 ]
 
 if __name__ == "__main__":
-    ranked, _ = asyncio.run(search())
+    import sys
+    ranked, _ = asyncio.run(search(schengen_visa="--schengen" in sys.argv))
     for f in ranked[:15]:
         print(f"{f.eur:8.0f} EUR {f.tnd:8.0f} TND {f.brl:8.0f} BRL | {f.out_date}->{f.ret_date} | {f.route} | {f.airlines} | {f.ticket} | {f.visa} | {f.verified} | {f.sellers[:80]}")
     for s in provider_status(): print(s)

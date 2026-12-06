@@ -13,6 +13,7 @@ dep = c3.date_input("Departure window", (date.today() + timedelta(5), date.today
 stay = c4.slider("Stay (days)", 3, 40, (15, 20))
 f1, f2, f3, f4 = st.columns(4)
 passport = f1.selectbox("Passport", ["Tunisia"])
+schengen = f1.checkbox("Has a valid Schengen visa (allows self-transfer in Europe)", True)
 max_stops = f2.slider("Max total stops (both directions)", 0, 8, 6)
 allow_self = f3.checkbox("Include self-transfer", True)
 sp_only = f4.checkbox("São Paulo only (GRU/VCP)", False)
@@ -21,7 +22,7 @@ st.caption("Baggage: Google Flights prices shown include no checked bag unless t
 if st.button("🔎 Search", type="primary"):
     log = st.status("Searching providers in parallel…", expanded=True)
     d0, d1 = (dep if isinstance(dep, tuple) and len(dep) == 2 else (dep[0], dep[0]))
-    ranked, _ = asyncio.run(E.search(origin.upper(), dests, d0, d1, tuple(stay), log=log.write))
+    ranked, _ = asyncio.run(E.search(origin.upper(), dests, d0, d1, tuple(stay), schengen_visa=schengen, log=log.write))
     log.update(label=f"Done — {len(ranked)} unique itineraries", state="complete")
     st.session_state["ranked"] = ranked
 
